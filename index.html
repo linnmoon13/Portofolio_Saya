@@ -27,6 +27,8 @@
     })();
   </script>
 
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%231A1814%22%2F%3E%3Cpath%20d%3D%22M22%206H12L9%2015H20L17%2026H8%22%20fill%3D%22none%22%20stroke%3D%22%237CCBFF%22%20stroke-width%3D%223.4%22%20stroke-linejoin%3D%22miter%22%20stroke-miterlimit%3D%2210%22%2F%3E%3C%2Fsvg%3E" />
+
   <!-- Google Fonts: Fraunces (Serif Editorial), Inter (Sans-Serif), JetBrains Mono (Monospace) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -342,7 +344,9 @@
       width: 34px;
       height: 34px;
       border-radius: 9px;
-      background-color: var(--text);
+      /* Kotak logo selalu gelap supaya petir biru muda tetap kontras di mode terang maupun gelap */
+      background-color: #1A1814;
+      box-shadow: inset 0 0 0 1px rgba(124, 203, 255, 0.18);
       color: var(--bg);
       display: grid;
       place-items: center;
@@ -1372,6 +1376,36 @@
     .img-dark { display: none; }
     [data-theme="dark"] .img-light { display: none; }
     [data-theme="dark"] .img-dark { display: block; }
+
+    /* Logo S petir */
+    .brand-bolt {
+      width: 22px;
+      height: 22px;
+      overflow: visible;
+    }
+
+    .brand-bolt path {
+      fill: none;
+      stroke: #7CCBFF;
+      stroke-width: 3.4;
+      stroke-linejoin: miter;
+      stroke-miterlimit: 10;
+    }
+
+    [data-theme="dark"] .brand-mark {
+      background-color: #1F2329;
+      box-shadow: inset 0 0 0 1px rgba(124, 203, 255, 0.32);
+    }
+
+    .brand-mark {
+      transition: transform var(--dur-fast) var(--ease);
+    }
+
+    @media (hover: hover) {
+      .brand:hover .brand-mark {
+        transform: rotate(-8deg) scale(1.06);
+      }
+    }
   </style>
 </head>
 <body>
@@ -1385,7 +1419,12 @@
     <div class="container">
       <div class="navbar-inner">
         <a href="#top" class="brand" aria-label="Beranda Portofolio">
-          <span class="brand-mark" id="brand-initials">SA</span>
+          <span class="brand-mark" id="brand-initials">
+            <!-- Logo "S petir": huruf S bergaya zigzag kilat. Warna mengikuti --accent -->
+            <svg class="brand-bolt" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <path d="M22 6 H12 L9 15 H20 L17 26 H8" />
+            </svg>
+          </span>
           <span id="brand-name">Syafiq Aminudin</span>
         </a>
 
@@ -1821,7 +1860,7 @@
     function renderPortfolio(cfg) {
       // Identitas Navbar & Judul Halaman
       document.title = cfg.identity.name + " — Portofolio";
-      document.getElementById("brand-initials").textContent = cfg.identity.initials;
+      // Logo S petir sudah berupa SVG di HTML, jadi tidak perlu diisi teks inisial.
       document.getElementById("brand-name").textContent = cfg.identity.name;
 
       // Hero
