@@ -1,213 +1,2352 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Syafiq Aminudin – Calon Web Developer</title>
-<script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
-<style>
-:root{--bg1:#d9efff;--bg2:#e6dcff;--ink:#1c2140;--mute:#4f5578;--glass:rgba(255,255,255,.4);--gb:rgba(255,255,255,.7);--sh:rgba(88,92,200,.2);--b1:#8fd3ff;--b2:#b9a4ff;--b3:#a5b4ff;--chip:rgba(255,255,255,.5);--p1:rgba(143,211,255,.8);--p2:rgba(185,164,255,.75);
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#10172e;--bg2:#1c1436;--ink:#eef0ff;--mute:#b7bcdf;--glass:rgba(40,44,90,.45);--gb:rgba(255,255,255,.18);--sh:rgba(0,0,0,.4);--b1:#2f7fc4;--b2:#7650c8;--b3:#4a58c8;--chip:rgba(255,255,255,.1);--p1:rgba(120,170,255,.4);--p2:rgba(170,130,255,.4)}}
-:root[data-theme="dark"]{--bg1:#10172e;--bg2:#1c1436;--ink:#eef0ff;--mute:#b7bcdf;--glass:rgba(40,44,90,.45);--gb:rgba(255,255,255,.18);--sh:rgba(0,0,0,.4);--b1:#2f7fc4;--b2:#7650c8;--b3:#4a58c8;--chip:rgba(255,255,255,.1);--p1:rgba(120,170,255,.4);--p2:rgba(170,130,255,.4)}
-*,*::before,*::after{box-sizing:inherit}
-html{color-scheme:light dark}
-body{margin:0;min-height:100vh;background:linear-gradient(135deg,var(--bg1),var(--bg2));color:var(--ink);font:400 17px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:layout paint}
-.blob{position:absolute;border-radius:50%;will-change:transform;animation:drift 22s ease-in-out infinite alternate;background:radial-gradient(circle,var(--c) 0,transparent 68%)}
-.b1{--c:var(--b1);width:70vmax;height:70vmax;top:-22vmax;left:-20vmax}
-.b2{--c:var(--b2);width:64vmax;height:64vmax;bottom:-22vmax;right:-18vmax;animation-duration:27s;animation-delay:-8s}
-.b3{--c:var(--b3);width:48vmax;height:48vmax;top:30%;left:35%;animation-duration:19s;animation-delay:-4s;opacity:.7}
-@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(14vmax,-6vmax,0) scale(1.18)}100%{transform:translate3d(-8vmax,10vmax,0) scale(.92)}}
-.orb{position:absolute;border-radius:50%;border:1px solid var(--gb);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.75),rgba(255,255,255,.08) 62%);will-change:transform;animation:float 17s ease-in-out infinite alternate}
-.o1{width:110px;height:110px;top:22%;left:8%}
-.o2{width:160px;height:160px;top:60%;right:7%;animation-duration:21s;animation-delay:-6s}
-@keyframes float{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(26px,-44px,0)}100%{transform:translate3d(-22px,30px,0)}}
-.glow{position:absolute;left:0;top:0;width:34vmax;height:34vmax;margin:-17vmax 0 0 -17vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(170,160,255,.25) 42%,transparent 70%);will-change:transform;transform:translate3d(50vw,30vh,0)}
-.glass{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid var(--gb);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),0 12px 36px var(--sh);--mx:50%;--my:0%}
-.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .4s ease;background:radial-gradient(220px circle at var(--mx) var(--my),rgba(255,255,255,.55),transparent 65%)}
-.glass.on::before{opacity:1}
-.lite .orb,.lite .glow{display:none}
-.lite .glass{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-a{color:inherit}
-a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.wrap{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:0 20px}
-nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:5;margin:14px auto 0;width:max-content;max-width:100%;padding:6px;border-radius:999px}
-.tabs{position:relative;display:flex;gap:2px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.tabs a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 16px;font-size:12.5px;font-weight:700;text-decoration:none;border-radius:999px;-webkit-user-drag:none;color:var(--mute);transition:color .35s ease}
-.tabs a.act{color:var(--ink)}
-.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pill{position:absolute;left:0;top:0;height:100%;width:0;border-radius:999px;opacity:0;pointer-events:none;background:linear-gradient(135deg,var(--p1),var(--p2));border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),inset 0 -3px 8px rgba(120,110,240,.25),0 8px 22px rgba(120,110,240,.3);transition:opacity .4s ease;will-change:transform}
-.pill.show{opacity:1}
-.pill{z-index:2;font-style:normal;background:linear-gradient(135deg,#b4defd,#cdbfff)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill{background:linear-gradient(135deg,#34508f,#5a3f9b)}}
-:root[data-theme="dark"] .pill{background:linear-gradient(135deg,#34508f,#5a3f9b)}
-.mag{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
-.mag::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 90% at 28% 10%,rgba(255,255,255,.42),transparent 55%)}
-.magin{position:absolute;left:0;top:0;display:flex;gap:2px;transform-origin:0 0;will-change:transform}
-.magin a{color:var(--ink);transition:none}
-.hero,.card,.about,.contact{position:relative}
-.hero{margin-top:clamp(28px,8vh,72px);padding:clamp(26px,6vw,52px);border-radius:36px}
-.hero small{display:inline-block;padding:4px 14px;border-radius:999px;background:var(--chip);font-size:14px;font-weight:500}
-h1{font-size:clamp(38px,9vw,70px);line-height:1.04;font-weight:800;letter-spacing:-.03em;margin:18px 0 14px}
-h1 span{background:linear-gradient(100deg,#2b8fe0,#8a5cf0);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{max-width:48ch;color:var(--mute);font-size:19px;margin:0 0 26px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;border:1px solid var(--gb);background:var(--chip);transition:transform .5s cubic-bezier(.34,1.56,.64,1),filter .3s}
-.btn.p{background:linear-gradient(135deg,#7cc6ff,#b49bff);color:#14183a;border-color:rgba(255,255,255,.6);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),0 8px 24px rgba(120,110,240,.35)}
-.btn:hover{filter:brightness(1.07);transform:translateY(-2px)}
-.btn:active{transform:scale(.94)}
-section{padding-top:64px}
-h2{font-size:clamp(26px,5vw,36px);font-weight:800;letter-spacing:-.02em;margin:0 0 20px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.card{padding:24px;border-radius:26px;transition:transform .6s cubic-bezier(.2,.9,.3,1.2)}
-.card:hover{transform:translateY(-6px)}
-.card:active{transform:scale(.97)}
-.card h3{margin:0 0 6px;font-size:19px}
-.card p{margin:0 0 14px;color:var(--mute);font-size:15.5px}
-.tags,.sk{display:flex;gap:6px;flex-wrap:wrap}
-.tags span,.sk span{background:var(--chip);border:1px solid var(--gb);padding:2px 12px;border-radius:999px;font-size:14px}
-.about{padding:clamp(22px,5vw,36px);border-radius:30px;display:grid;gap:14px}
-.about p{margin:0;max-width:58ch}
-.sk span{padding:5px 16px}
-.contact{padding:clamp(26px,6vw,44px);border-radius:34px}
-.contact p{font-size:clamp(22px,4.6vw,32px);line-height:1.25;font-weight:700;margin:0 0 20px;letter-spacing:-.01em}
-footer{padding:44px 0 36px;color:var(--mute);font-size:14px}
-@keyframes rise{from{opacity:0;transform:translate3d(0,28px,0) scale(.98)}to{opacity:1;transform:none}}
-.js .rv:not(.in){opacity:0}
-.rv.in{animation:rise .95s cubic-bezier(.2,.8,.2,1) var(--d,0s) backwards}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(240,240,255,.92)}}
-@media (max-width:520px){.tabs a{padding:8px 12px}}
-@media (prefers-reduced-motion:reduce){.blob{animation-duration:80s}.orb{animation:none}.glow{display:none}.card,.btn{transition:none}.rv.in{animation:none}.js .rv:not(.in){opacity:1}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syafiq Aminudin — Portofolio</title>
+  <meta
+    name="description"
+    content="Portofolio Syafiq Aminudin — Web Developer, UI Designer, Informatika."
+  />
+
+  <!--
+    Pencegahan Flash Tema (FOUC):
+    Skrip inline ini berjalan sebelum CSS dan konten dirender agar mode gelap/terang
+    langsung diterapkan sesuai pilihan tersimpan di localStorage atau preferensi sistem.
+  -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : prefersDark ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts: Fraunces (Serif Editorial), Inter (Sans-Serif), JetBrains Mono (Monospace) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       1. VARIABEL WARNA & TIPOGRAFI (MUDAH DIUBAH)
+       Untuk mengganti warna aksen, cukup ubah --accent, --accent-hover, --accent-ink.
+       ========================================================================== */
+    :root {
+      /* Mode Terang (Default) */
+      --bg: #EEE9E0;
+      --surface: #F7F4EE;
+      --surface-elevated: #FFFFFF;
+      --text: #1A1814;
+      --text-muted: #5C574E;
+      --border: rgba(26, 24, 20, 0.14);
+      --border-strong: rgba(26, 24, 20, 0.28);
+
+      /* Aksen Biru Muda */
+      --accent: #4FB3F6;
+      --accent-hover: #2E9BE8;
+      --accent-ink: #1273B8; /* Kontras aman untuk teks kecil di atas krem */
+      --accent-soft: rgba(79, 179, 246, 0.14);
+
+      /* Tombol Pill Utama */
+      --pill-bg: #1A1814;
+      --pill-text: #EEE9E0;
+      --pill-hover: #2E2B25;
+
+      /* Bayangan */
+      --shadow-sm: 0 4px 16px rgba(26, 24, 20, 0.06);
+      --shadow-lg: 0 22px 48px rgba(26, 24, 20, 0.12);
+
+      /* Font */
+      --font-serif: "Fraunces", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+      /* Layout */
+      --container: 1200px;
+      --nav-height: 76px;
+      --nav-bg-scrolled: rgba(238, 233, 224, 0.86);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+
+      /* Animasi (ubah variabel ini untuk mengatur kecepatan & karakter gerak) */
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-fast: 320ms;
+      --dur-slow: 1100ms;
+      --dur-theme: 450ms;
+      --reveal-distance: 40px;
+      --stagger-step: 150ms;
+      --parallax-max: 28px;
+    }
+
+    [data-theme="dark"] {
+      /* Mode Gelap */
+      --bg: #121417;
+      --surface: #181B20;
+      --surface-elevated: #1F2329;
+      --text: #EDEBE6;
+      --text-muted: #A3A098;
+      --border: rgba(237, 235, 230, 0.14);
+      --border-strong: rgba(237, 235, 230, 0.28);
+      --nav-bg-scrolled: rgba(18, 20, 23, 0.86);
+
+      /* Aksen Biru Muda Lebih Terang */
+      --accent: #7CCBFF;
+      --accent-hover: #5BB8F5;
+      --accent-ink: #7CCBFF;
+      --accent-soft: rgba(124, 203, 255, 0.14);
+
+      /* Tombol Pill Utama */
+      --pill-bg: #EDEBE6;
+      --pill-text: #121417;
+      --pill-hover: #FFFFFF;
+
+      --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.28);
+      --shadow-lg: 0 24px 52px rgba(0, 0, 0, 0.48);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      /* Gulir menu ditangani JS (initSmoothAnchors) agar bisa bergelombang dan lembut */
+      scroll-behavior: auto;
+      scroll-padding-top: var(--nav-height);
+      overflow-x: clip;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    /* Transisi warna tema HANYA aktif sebentar saat tema diganti (fallback tanpa View Transitions).
+       Sebelumnya aturan ini aktif terus dan menimpa transisi transform/opacity
+       milik kartu, chip, tombol, dan menu mobile sehingga animasinya "patah". */
+    html.theme-switching body,
+    html.theme-switching .navbar,
+    html.theme-switching .card,
+    html.theme-switching .skill-group,
+    html.theme-switching .chip,
+    html.theme-switching .btn,
+    html.theme-switching .theme-toggle,
+    html.theme-switching .hamburger,
+    html.theme-switching .mobile-drawer,
+    html.theme-switching .mockup-frame {
+      transition:
+        background-color var(--dur-theme) ease,
+        color var(--dur-theme) ease,
+        border-color var(--dur-theme) ease !important;
+    }
+
+    /* Progress Bar Scroll di atas halaman (hanya animasi transform GPU) */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background-color: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 200;
+      pointer-events: none;
+    }
+
+    /* Animasi Transisi Tema Gelap/Terang (View Transitions API Circular Ripple) */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+
+    ::view-transition-old(root) {
+      z-index: 1;
+    }
+
+    ::view-transition-new(root) {
+      z-index: 9999;
+    }
+
+    /* Denyut halus tombol tema saat diklik */
+    @keyframes theme-pulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(0.88) rotate(-12deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .theme-toggle.is-toggling {
+      animation: theme-pulse 650ms var(--ease);
+    }
+
+    /* Pembatas Gelombang SVG yang bergerak halus saat di-scroll */
+    .wave-divider {
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      margin-block: -1px;
+      pointer-events: none;
+    }
+
+    .wave-divider svg {
+      display: block;
+      width: 200%;
+      max-width: none;
+      height: 42px;
+      will-change: transform;
+    }
+
+    .wave-divider path {
+      fill: none;
+      stroke: var(--accent);
+      stroke-opacity: 0.6;
+      stroke-width: 2;
+    }
+
+    .wave-divider .wave-sub {
+      stroke-opacity: 0.25;
+      stroke-width: 1.4;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-left: max(clamp(20px, 4vw, 36px), env(safe-area-inset-left));
+      padding-right: max(clamp(20px, 4vw, 36px), env(safe-area-inset-right));
+    }
+
+    /* Kelas Utilitas Tipografi Editorial */
+    .mono-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .mono-label--accent {
+      color: var(--accent-ink);
+    }
+
+    .section {
+      padding-block: clamp(56px, 8vw, 92px);
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: clamp(28px, 4vw, 44px);
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+    }
+
+    /* ==========================================================================
+       3. NAVBAR (STICKY + BLUR SAAT SCROLL + GARIS TIPIS BAWAH)
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: transparent;
+      padding-top: env(safe-area-inset-top);
+      -webkit-backdrop-filter: blur(0px);
+      backdrop-filter: blur(0px);
+      transition:
+        background-color var(--dur-theme) ease,
+        backdrop-filter var(--dur-theme) ease,
+        -webkit-backdrop-filter var(--dur-theme) ease;
+    }
+
+    .navbar.is-scrolled {
+      background-color: var(--nav-bg-scrolled);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .navbar-inner {
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background-color: var(--text);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      position: relative;
+      transition: color var(--dur-fast) var(--ease);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 6px;
+      height: 1.5px;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--dur-fast) var(--ease);
+    }
+
+    .nav-links a:focus-visible,
+    .nav-links a.is-active {
+      color: var(--text);
+    }
+
+    .nav-links a:focus-visible::after,
+    .nav-links a.is-active::after {
+      transform: scaleX(1);
+    }
+
+    @media (hover: hover) {
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      .nav-links a:hover::after {
+        transform: scaleX(1);
+      }
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-toggle,
+    .hamburger {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      background-color: var(--surface);
+      position: relative;
+    }
+
+    .theme-toggle:active,
+    .hamburger:active {
+      transform: scale(0.95);
+    }
+
+    @media (hover: hover) {
+      .theme-toggle:hover,
+      .hamburger:hover {
+        border-color: var(--accent);
+        color: var(--accent-ink);
+      }
+    }
+
+    .theme-toggle svg,
+    .hamburger svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    /* Ikon matahari/bulan berputar & berganti halus */
+    .theme-toggle svg {
+      position: absolute;
+      transition: transform var(--dur-theme) var(--ease), opacity var(--dur-theme) ease;
+    }
+
+    .icon-sun {
+      opacity: 0;
+      transform: rotate(-45deg) scale(0.75);
+    }
+
+    .icon-moon {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    [data-theme="dark"] .icon-sun {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    [data-theme="dark"] .icon-moon {
+      opacity: 0;
+      transform: rotate(45deg) scale(0.75);
+    }
+
+    /* Garis Hamburger -> X saat terbuka */
+    .hamburger-line {
+      transform-origin: 12px 12px;
+      transition: transform var(--dur-fast) var(--ease), opacity var(--dur-fast) ease;
+    }
+
+    .hamburger[aria-expanded="true"] .hamburger-line--top {
+      transform: translateY(5px) rotate(45deg);
+    }
+
+    .hamburger[aria-expanded="true"] .hamburger-line--mid {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .hamburger[aria-expanded="true"] .hamburger-line--bot {
+      transform: translateY(-5px) rotate(-45deg);
+    }
+
+    .hamburger {
+      display: none;
+    }
+
+    /* Drawer Menu Mobile (animasi transform & opacity) */
+    .mobile-drawer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translate3d(0, -10px, 0);
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity var(--dur-fast) var(--ease),
+        transform var(--dur-fast) var(--ease),
+        visibility 0s linear var(--dur-fast);
+    }
+
+    .mobile-drawer.is-open {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      visibility: visible;
+      pointer-events: auto;
+      transition:
+        opacity var(--dur-fast) var(--ease),
+        transform var(--dur-fast) var(--ease),
+        visibility 0s linear 0s;
+    }
+
+    .mobile-drawer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      padding: 12px max(20px, env(safe-area-inset-left)) 20px max(20px, env(safe-area-inset-right));
+      gap: 4px;
+    }
+
+    .mobile-drawer a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 10px 0;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-drawer a.is-active {
+      color: var(--accent-ink);
+    }
+
+    .mobile-drawer li:last-child a {
+      border-bottom: none;
+    }
+
+    /* ==========================================================================
+       4. HERO (DUA KOLOM — TERINSPIRASI AUVALYS)
+       ========================================================================== */
+    .hero {
+      padding-block: 68px 88px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.85rem, 6vw, 4.75rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      color: var(--text);
+    }
+
+    /* Kata dengan coretan garis bawah tulisan tangan SVG */
+    .underline-word {
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .underline-svg {
+      position: absolute;
+      left: -2%;
+      right: -2%;
+      bottom: -0.14em;
+      width: 104%;
+      height: 0.28em;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .underline-path {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: draw-underline 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
+    }
+
+    .underline-path--secondary {
+      stroke-width: 3.5;
+      opacity: 0.85;
+      stroke-dasharray: 360;
+      stroke-dashoffset: 360;
+      animation: draw-underline 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
+    }
+
+    @keyframes draw-underline {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .hero-desc {
+      font-size: 1.08rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 52ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    /* Tombol Umum */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition:
+        transform var(--dur-fast) var(--ease),
+        background-color var(--dur-fast) ease,
+        border-color var(--dur-fast) ease;
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-arrow {
+      display: inline-block;
+      transition: transform var(--dur-fast) var(--ease);
+    }
+
+    @media (hover: hover) {
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn:hover .btn-arrow--down {
+        transform: translateY(3px);
+      }
+
+      .btn:hover .btn-arrow--diag {
+        transform: translate(2px, -2px);
+      }
+    }
+
+    .btn-primary {
+      background-color: var(--pill-bg);
+      color: var(--pill-text);
+    }
+
+    @media (hover: hover) {
+      .btn-primary:hover {
+        background-color: var(--pill-hover);
+      }
+    }
+
+    .btn-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      background-color: transparent;
+    }
+
+    @media (hover: hover) {
+      .btn-secondary:hover {
+        border-color: var(--accent);
+        background-color: var(--accent-soft);
+      }
+    }
+
+    .hero-meta {
+      margin-top: 4px;
+      line-height: 1.8;
+    }
+
+    /* Kolom Kanan Hero: Dua Mockup Bertumpuk */
+    .hero-visual {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 20px;
+      padding-block: 10px;
+    }
+
+    .mockup-card {
+      width: 215px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mockup-card--a {
+      transform: rotate(-1.5deg);
+    }
+
+    .mockup-card--b {
+      margin-top: 56px;
+      transform: rotate(1.8deg);
+    }
+
+    .mockup-frame {
+      border-radius: 24px;
+      border: 2px solid var(--text);
+      background-color: var(--surface-elevated);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      aspect-ratio: 9 / 17;
+      position: relative;
+      transition: transform var(--dur-fast) var(--ease);
+    }
+
+    @media (hover: hover) {
+      .mockup-card:hover .mockup-frame {
+        transform: translateY(-4px);
+      }
+    }
+
+    .mockup-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .mockup-caption {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .mockup-caption span {
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       5. TENTANG
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .about-avatar {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-body {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .about-lead {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+    }
+
+    .about-text {
+      color: var(--text-muted);
+      max-width: 64ch;
+    }
+
+    .about-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .fact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .fact-value {
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    /* ==========================================================================
+       6. PROYEK (GRID KARTU RESPONSIF AUTO-FIT)
+       ========================================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card.reveal {
+      transition:
+        opacity var(--dur-slow) var(--ease) calc(var(--stagger-i, 0) * var(--stagger-step)),
+        transform var(--dur-slow) var(--ease) calc(var(--stagger-i, 0) * var(--stagger-step)),
+        border-color var(--dur-fast) ease;
+    }
+
+    /* Setelah animasi masuk selesai (kelas is-settled dari JS), hilangkan delay stagger
+       supaya efek hover langsung responsif. */
+    .card.reveal.is-settled {
+      transition:
+        transform var(--dur-fast) var(--ease),
+        box-shadow var(--dur-fast) var(--ease),
+        border-color var(--dur-fast) ease;
+    }
+
+    @media (hover: hover) {
+      /* Spesifisitas lebih tinggi dari .reveal.is-visible agar hover tidak tertimpa */
+      .card.reveal.is-visible:hover {
+        transform: translate3d(0, -6px, 0) scale(1);
+        border-color: var(--accent);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .card:hover .card-thumb img {
+        transform: scale(1.04);
+      }
+    }
+
+    .card-thumb {
+      aspect-ratio: 16 / 10;
+      background-color: var(--surface-elevated);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease);
+    }
+
+    .card-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+    }
+
+    .card-desc {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background-color: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    .card-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 14px;
+      margin-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-strong);
+      transition:
+        transform var(--dur-fast) var(--ease),
+        background-color var(--dur-fast) ease,
+        border-color var(--dur-fast) ease,
+        color var(--dur-fast) ease;
+    }
+
+    .card-btn:active {
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) {
+      .card-btn:hover {
+        border-color: var(--accent);
+        background-color: var(--accent);
+        color: #0E1318;
+      }
+    }
+
+    /* ==========================================================================
+       7. SKILL (CHIPS PER KATEGORI)
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .skill-group {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .chip {
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    /* ==========================================================================
+       8. PENGALAMAN & PENDIDIKAN (TIMELINE VERTIKAL)
+       ========================================================================== */
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding-left: 28px;
+      max-width: 780px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background-color: var(--border-strong);
+    }
+
+    .timeline-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -28px;
+      top: 7px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .timeline-role {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .timeline-org {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .timeline-desc {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      max-width: 62ch;
+    }
+
+    /* ==========================================================================
+       9. KONTAK & FOOTER
+       ========================================================================== */
+    .contact-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 22px;
+      max-width: 680px;
+    }
+
+    .contact-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+    }
+
+    .contact-headline span {
+      color: var(--accent-ink);
+    }
+
+    .contact-desc {
+      color: var(--text-muted);
+      font-size: 1.04rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .social-link {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 1px solid transparent;
+      transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+    }
+
+    @media (hover: hover) {
+      .social-link:hover {
+        color: var(--accent-ink);
+        border-color: var(--accent);
+      }
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding-block: 32px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       10. ANIMASI MASUK (HERO STAGGER), SCROLL REVEAL & REDUCED MOTION
+       ========================================================================== */
+    @keyframes hero-enter {
+      from {
+        opacity: 0;
+        transform: translate3d(0, var(--reveal-distance), 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    /* fill-mode "backwards": setelah selesai elemen kembali ke gaya normal, sehingga
+       parallax (translate) dan transform lain tidak lagi ditimpa oleh animasi. */
+    .hero-stagger {
+      will-change: transform, opacity;
+      animation: hero-enter var(--dur-slow) var(--ease) calc(var(--stagger-i, 0) * var(--stagger-step)) backwards;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, var(--reveal-distance), 0) scale(0.975);
+      will-change: transform, opacity;
+      transition:
+        opacity var(--dur-slow) var(--ease),
+        transform var(--dur-slow) var(--ease);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .timeline-item.reveal {
+      transition:
+        opacity var(--dur-slow) var(--ease) calc(var(--stagger-i, 0) * var(--stagger-step)),
+        transform var(--dur-slow) var(--ease) calc(var(--stagger-i, 0) * var(--stagger-step));
+    }
+
+    /* Chip skill muncul bergantian (stagger) saat grup skill terlihat */
+    .chip.stagger-chip {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      transition:
+        opacity 750ms var(--ease) calc(var(--stagger-i, 0) * 80ms),
+        transform 750ms var(--ease) calc(var(--stagger-i, 0) * 80ms),
+        border-color var(--dur-fast) ease,
+        color var(--dur-fast) ease;
+    }
+
+    .skill-group.is-visible .chip.stagger-chip {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    @media (hover: hover) {
+      .chip:hover {
+        border-color: var(--accent);
+        color: var(--accent-ink);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+      }
+
+      .hero-stagger,
+      .reveal,
+      .chip.stagger-chip {
+        opacity: 1;
+        transform: none;
+        will-change: auto;
+      }
+
+      .wave-divider svg {
+        will-change: auto;
+      }
+
+      .underline-path,
+      .underline-path--secondary {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* ==========================================================================
+       11. RESPONSIVITAS (MOBILE-FIRST: HP -> TABLET -> DESKTOP)
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+
+      .hero-visual {
+        justify-content: flex-start;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: grid;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .about-avatar {
+        max-width: 240px;
+      }
+
+      .about-facts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-visual {
+        gap: 14px;
+        justify-content: center;
+      }
+
+      .mockup-card {
+        width: 152px;
+      }
+
+      .mockup-card--b {
+        margin-top: 34px;
+      }
+    }
+
+    /* ==========================================================================
+       12. PERBAIKAN TEPI PATAH-PATAH (ANTI-ALIASING)
+       Penyebab: background bocor di bawah border pada elemen yang dirotasi/diskala,
+       sehingga tepi terlihat putus-putus. background-clip: padding-box menghentikan
+       kebocoran itu; backface-visibility membuat tepi dirender halus di layer sendiri.
+       ========================================================================== */
+    .mockup-frame,
+    .card,
+    .skill-group,
+    .about-avatar,
+    .chip,
+    .theme-toggle,
+    .hamburger,
+    .mobile-drawer,
+    .btn-secondary,
+    .card-btn {
+      background-clip: padding-box;
+    }
+
+    .mockup-card,
+    .mockup-frame,
+    .card,
+    .skill-group,
+    .reveal {
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+
+    /* Klip sudut membulat yang bersih untuk gambar di dalam bingkai */
+    .mockup-frame,
+    .card,
+    .about-avatar {
+      isolation: isolate;
+    }
+
+    .mockup-frame img,
+    .card-thumb img,
+    .about-avatar img {
+      border-radius: inherit;
+      outline: 1px solid transparent;
+    }
+
+    /* Placeholder dua versi: terang tampil di mode terang, gelap tampil di mode gelap */
+    .img-dark { display: none; }
+    [data-theme="dark"] .img-light { display: none; }
+    [data-theme="dark"] .img-dark { display: block; }
+  </style>
 </head>
 <body>
-<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="orb o1"></div><div class="orb o2"></div><div class="glow"></div></div>
-<div class="wrap">
-<nav class="glass"><div class="tabs"><i class="pill"><span class="mag"><span class="magin"></span></span></i>
-<a href="#beranda"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Beranda</span></a>
-<a href="#proyek"><svg viewBox="0 0 24 24"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg><span>Proyek</span></a>
-<a href="#tentang"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Tentang</span></a>
-<a href="#kontak"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg><span>Kontak</span></a>
-</div></nav>
+  <!-- Progress Bar Posisi Scroll -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-<header id="beranda" class="hero glass rv">
-<small>Garut, Jawa Barat</small>
-<h1>Syafiq Aminudin, <span>calon web developer.</span></h1>
-<p class="lead">Saya sedang belajar membangun situs yang rapi, cepat, dan nyaman dipakai, mulai dari HTML, CSS, sampai JavaScript. Di sini saya mengumpulkan proyek dan perkembangan belajar saya.</p>
-<div class="cta"><a class="btn p" href="#proyek">Lihat proyek</a><a class="btn" href="#kontak">Hubungi saya</a></div>
-</header>
+  <!-- ======================================================================
+       NAVBAR
+       ====================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="#top" class="brand" aria-label="Beranda Portofolio">
+          <span class="brand-mark" id="brand-initials">SA</span>
+          <span id="brand-name">Syafiq Aminudin</span>
+        </a>
 
-<section id="proyek">
-<h2 class="rv">Proyek</h2>
-<div class="grid">
-<article class="card glass rv"><h3>Landing page usaha lokal</h3><p>Contoh: ganti dengan proyek Anda. Halaman satu layar untuk usaha di Garut, responsif di ponsel.</p><div class="tags"><span>HTML</span><span>CSS</span></div></article>
-<article class="card glass rv" style="--d:.1s"><h3>Aplikasi daftar tugas</h3><p>Contoh: ganti dengan proyek Anda. Menambah, mencentang, dan menghapus tugas dengan JavaScript.</p><div class="tags"><span>JavaScript</span><span>DOM</span></div></article>
-<article class="card glass rv" style="--d:.2s"><h3>Situs portofolio ini</h3><p>Contoh: ganti dengan proyek Anda. Tampilan kaca cair dengan mode terang dan gelap.</p><div class="tags"><span>CSS</span><span>Desain responsif</span></div></article>
-</div>
-</section>
+        <nav class="nav-right" aria-label="Navigasi Utama">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="#tentang">TENTANG</a></li>
+            <li><a href="#proyek">PROYEK</a></li>
+            <li><a href="#skill">SKILL</a></li>
+            <li><a href="#pengalaman">PENGALAMAN</a></li>
+            <li><a href="#kontak">KONTAK</a></li>
+          </ul>
 
-<section id="tentang">
-<h2 class="rv">Tentang</h2>
-<div class="about glass rv">
-<p>Saya mulai belajar coding dari dasar dengan target menjadi web developer. Saya belajar lewat proyek kecil yang selesai dan dipublikasikan, bukan hanya mengikuti tutorial.</p>
-<p>Saya terbuka untuk kesempatan magang, proyek kecil, atau kolaborasi.</p>
-<div class="sk"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Git</span><span>Desain responsif</span></div>
-</div>
-</section>
+          <div class="nav-actions">
+            <button
+              type="button"
+              class="theme-toggle"
+              id="theme-toggle"
+              aria-label="Ubah mode gelap atau terang"
+              title="Ubah mode gelap/terang"
+            >
+              <!-- Ikon Bulan (tampil saat mode terang) -->
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+              </svg>
+              <!-- Ikon Matahari (tampil saat mode gelap) -->
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+              </svg>
+            </button>
 
-<section id="kontak">
-<h2 class="rv">Kontak</h2>
-<div class="contact glass rv">
-<p>Ada ide atau peluang untuk dibicarakan? Kirim surel ke syafiqaminudin74@gmail.com.</p>
-<a class="btn p" href="mailto:syafiqaminudin74@gmail.com">Kirim surel</a>
-</div>
-</section>
+            <button
+              type="button"
+              class="hamburger"
+              id="hamburger-btn"
+              aria-label="Buka menu navigasi"
+              aria-expanded="false"
+              aria-controls="mobile-drawer"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                <line class="hamburger-line hamburger-line--top" x1="4" y1="7" x2="20" y2="7" />
+                <line class="hamburger-line hamburger-line--mid" x1="4" y1="12" x2="20" y2="12" />
+                <line class="hamburger-line hamburger-line--bot" x1="4" y1="17" x2="20" y2="17" />
+              </svg>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </div>
 
-<footer>© 2026 Syafiq Aminudin. Dibuat dengan HTML dan CSS.</footer>
-</div>
-<script>
-(function(){
-var d=document,lite=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
-if(lite)d.documentElement.classList.add("lite");
-var calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-var tabs=d.querySelector(".tabs"),pill=tabs.querySelector(".pill"),links=[].slice.call(tabs.querySelectorAll("a")),
-secs=links.map(function(a){return d.querySelector(a.getAttribute("href"))}),cur=null,lock=0,anim=0;
-function top(s){return s.getBoundingClientRect().top+scrollY}
-/* lensa berpegas */
-var S={x:0,w:0,v:0,vw:0,tx:0,tw:0,ps:1,tps:1,on:0,run:0,t:0};
-var mag=pill.querySelector(".magin"),H=0;
-links.forEach(function(a){var c=a.cloneNode(true);c.removeAttribute("href");c.setAttribute("aria-hidden","true");c.classList.remove("act");mag.appendChild(c)});
-function fit(){mag.style.width=tabs.offsetWidth+"px";H=tabs.offsetHeight}
-fit();
-function draw(){var st=Math.min(Math.abs(S.v)/2600,.2),sx=(1+st)*S.ps,sy=(1-st*.45)*S.ps;pill.style.width=S.w+"px";pill.style.transform="translate3d("+S.x+"px,0,0) scale("+sx+","+sy+")";
-var k=1.15+st*.25+(S.ps-1)*.7,kx=k/Math.pow(sx,.7),ky=k/Math.pow(sy,.7),cx=S.x+S.w/2;
-mag.style.transform="translate3d("+(S.w/2-kx*cx)+"px,"+(H*(1-ky)/2)+"px,0) scale("+kx+","+ky+")"}
-function step(t){var dt=Math.min((t-S.t)/1000||.016,.032);S.t=t;
-S.v+=((S.tx-S.x)*380-S.v*27)*dt;S.x+=S.v*dt;
-S.vw+=((S.tw-S.w)*380-S.vw*30)*dt;S.w+=S.vw*dt;
-S.ps+=(S.tps-S.ps)*Math.min(1,dt*16);draw();
-if(Math.abs(S.tx-S.x)>.2||Math.abs(S.v)>.5||Math.abs(S.tw-S.w)>.2||Math.abs(S.vw)>.5||Math.abs(S.tps-S.ps)>.002)requestAnimationFrame(step);
-else{S.x=S.tx;S.w=S.tw;S.v=0;S.vw=0;S.ps=S.tps;S.run=0;draw()}}
-function aim(x,w,snap){S.tx=x;S.tw=w;if(snap||calm||!S.on){S.x=x;S.w=w;S.v=0;S.vw=0;S.on=1;draw();pill.classList.add("show");return}if(!S.run){S.run=1;S.t=performance.now();requestAnimationFrame(step)}}
-function mark(a){links.forEach(function(l){l.classList.toggle("act",l===a)})}
-function to(a,snap){if(!a)return;mark(a);aim(a.offsetLeft,a.offsetWidth,snap)}
-/* scroll berkurva */
-function ease(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2}
-function goY(y,v0){var id=++anim,s=scrollY,m=d.documentElement.scrollHeight-innerHeight;y=Math.max(0,Math.min(y,m));var dist=y-s;
-if(calm||Math.abs(dist)<2){scrollTo(0,y);lock=0;return}
-lock=1;var t0=performance.now(),x0=s-y,w=6.7,z=.7,a=z*w,wd=w*Math.sqrt(1-z*z),b=((v0||0)+a*x0)/wd,T=Math.min(2.2,Math.log(Math.max(Math.abs(x0),Math.abs(v0||0)/a,2)/.3)/a+.05);
-(function f(t){if(id!==anim)return;var u=(t-t0)/1000;if(u>=T){scrollTo(0,y);lock=0;spy();return}scrollTo(0,y+Math.exp(-a*u)*(x0*Math.cos(wd*u)+b*Math.sin(wd*u)));requestAnimationFrame(f)})(t0)}
-["wheel","touchstart","keydown"].forEach(function(n){addEventListener(n,function(){if(dn)return;anim++;lock=0},{passive:true})});
-function spy(){if(lock||dn)return;var y=scrollY+innerHeight*.35,b=links[0];secs.forEach(function(s,i){if(top(s)<=y)b=links[i]});if(innerHeight+scrollY>=d.documentElement.scrollHeight-4)b=links[links.length-1];if(b!==cur){cur=b;to(b)}}
-function go(a,v0){var i=links.indexOf(a);cur=a;to(a);goY(i?top(secs[i])-36:0,v0)}
-/* geser lensa */
-function near(x){var b=null,m=1e9;links.forEach(function(a){var r=a.getBoundingClientRect(),k=Math.abs(x-r.left-r.width/2);if(k<m){m=k;b=a}});return b}
-function drag(x){var r=tabs.getBoundingClientRect(),w=hv.offsetWidth,l=links[links.length-1];aim(Math.max(links[0].offsetLeft,Math.min(l.offsetLeft+l.offsetWidth-w,x-r.left-w/2)),w)}
-var Ys=[],sc=0,M=0,sp=0,sv=0,sl=0;
-function ys(){var m=M=d.documentElement.scrollHeight-innerHeight;sp=scrollY;sv=0;sl=performance.now();Ys=links.map(function(a,i){return Math.max(0,Math.min(i?top(secs[i])-36:0,m))})}
-function scrub(t){if(!dn){sc=0;return}var cx=S.x+S.w/2,c=links.map(function(a){return a.offsetLeft+a.offsetWidth/2}),n=c.length,y;
-if(cx<=c[0])y=Ys[0];else if(cx>=c[n-1])y=Ys[n-1];else{var i=0;while(cx>c[i+1])i++;y=Ys[i]+(Ys[i+1]-Ys[i])*((cx-c[i])/(c[i+1]-c[i]))}
-var dt=Math.min((t-sl)/1000||.016,.032);sl=t;sv+=((y-sp)*110-sv*15)*dt;sp=Math.max(0,Math.min(M,sp+sv*dt));scrollTo(0,sp);requestAnimationFrame(scrub)}
-var dn=false,hv=null,sup=false,mvd=false,x0p=0;
-tabs.addEventListener("pointerdown",function(e){if(e.button)return;dn=true;mvd=false;x0p=e.clientX;hv=near(e.clientX);S.tps=1.08;mark(hv);drag(e.clientX);d.body.style.userSelect="none";d.body.style.webkitUserSelect="none"});
-addEventListener("pointermove",function(e){if(!dn)return;if(!mvd&&Math.abs(e.clientX-x0p)>6){mvd=true;ys();lock=1;anim++;if(!sc){sc=1;requestAnimationFrame(scrub)}}var b=near(e.clientX);if(b!==hv){hv=b;mark(b)}drag(e.clientX)});
-function up(){if(!dn)return;dn=false;S.tps=1;d.body.style.userSelect="";d.body.style.webkitUserSelect="";sup=true;setTimeout(function(){sup=false},80);if(hv)go(hv,mvd?sv:0);else lock=0}
-addEventListener("pointerup",up);addEventListener("pointercancel",up);
-tabs.addEventListener("dragstart",function(e){e.preventDefault()});
-links.forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();if(!sup)go(a)})});
-d.querySelectorAll(".cta a").forEach(function(a){a.addEventListener("click",function(e){var l=links.filter(function(x){return x.getAttribute("href")===a.getAttribute("href")})[0];if(l){e.preventDefault();go(l)}})});
-addEventListener("scroll",spy,{passive:true});
-addEventListener("resize",function(){fit();to(cur,true)});
-addEventListener("load",function(){fit();to(cur,true)});
-if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){fit();to(cur,true)});
-spy();if(cur)to(cur,true);
-/* gelombang saat menggulir */
-var wv=[].slice.call(d.querySelectorAll(".rv")),ly=scrollY,am=0,wr=0;
-function wave(){if(lock&&!dn){wr=0;am=0;wv.forEach(function(e){e.style.translate=""});return}var y=scrollY,v=y-ly;ly=y;am+=(Math.max(-1,Math.min(1,v/40))-am)*.12;var A=am*16,tp=wv.map(function(e){return e.getBoundingClientRect().top});
-wv.forEach(function(e,i){e.style.translate="0 "+(A*Math.sin(tp[i]/150)).toFixed(2)+"px"});
-if(Math.abs(am)>.004||Math.abs(v)>.5)requestAnimationFrame(wave);else{wr=0;wv.forEach(function(e){e.style.translate=""})}}
-var pl=scrollY;addEventListener("scroll",function(){if(!wr&&!calm&&!lite&&!(lock&&!dn)){ly=pl;wr=1;requestAnimationFrame(wave)}pl=scrollY},{passive:true});
-/* muncul halus */
-var rv=d.querySelectorAll(".rv");
-if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});rv.forEach(function(el){io.observe(el)})}
-else rv.forEach(function(el){el.classList.add("in")});
-/* sorot kaca */
-var hot=null,mx=0,my=0,raf=0;
-function paint(){raf=0;if(!hot)return;var r=hot.getBoundingClientRect();hot.style.setProperty("--mx",(mx-r.left)+"px");hot.style.setProperty("--my",(my-r.top)+"px")}
-d.querySelectorAll(".glass").forEach(function(el){
-function mv(e){hot=el;mx=e.clientX;my=e.clientY;el.classList.add("on");if(!raf)raf=requestAnimationFrame(paint)}
-el.addEventListener("pointermove",mv);el.addEventListener("pointerdown",mv);
-el.addEventListener("pointerleave",function(){el.classList.remove("on")});
-el.addEventListener("pointerup",function(e){if(e.pointerType==="touch")setTimeout(function(){el.classList.remove("on")},400)});
-});
-/* cahaya mengikuti kursor */
-var gl=d.querySelector(".glow");
-if(!calm&&!lite){var gx=innerWidth/2,gy=innerHeight*.3,tx=gx,ty=gy,run=0;
-var lp=function(){gx+=(tx-gx)*.08;gy+=(ty-gy)*.08;gl.style.transform="translate3d("+gx+"px,"+gy+"px,0)";if(Math.abs(tx-gx)+Math.abs(ty-gy)>.5)requestAnimationFrame(lp);else run=0};
-addEventListener("pointermove",function(e){tx=e.clientX;ty=e.clientY;if(!run){run=1;requestAnimationFrame(lp)}},{passive:true})}
-})();
-</script>
+    <!-- Menu Mobile -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <ul>
+        <li><a href="#tentang">TENTANG</a></li>
+        <li><a href="#proyek">PROYEK</a></li>
+        <li><a href="#skill">SKILL</a></li>
+        <li><a href="#pengalaman">PENGALAMAN</a></li>
+        <li><a href="#kontak">KONTAK</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       KONTEN UTAMA
+       ====================================================================== -->
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="mono-label mono-label--accent hero-stagger" style="--stagger-i: 0" id="hero-eyebrow"></p>
+
+            <h1 class="hero-title hero-stagger" style="--stagger-i: 1" id="hero-title"></h1>
+
+            <p class="hero-desc hero-stagger" style="--stagger-i: 2" id="hero-desc"></p>
+
+            <div class="hero-actions hero-stagger" style="--stagger-i: 3">
+              <a href="#proyek" class="btn btn-primary">
+                <span class="btn-dot" aria-hidden="true"></span>
+                <span id="hero-primary-cta">Lihat Proyek</span>
+                <span class="btn-arrow btn-arrow--down" aria-hidden="true">↓</span>
+              </a>
+              <a href="#kontak" class="btn btn-secondary" id="hero-secondary-cta">
+                Hubungi Saya
+              </a>
+            </div>
+
+            <p class="mono-label hero-meta hero-stagger" style="--stagger-i: 4" id="hero-meta"></p>
+          </div>
+
+          <div class="hero-visual hero-stagger" style="--stagger-i: 5" id="hero-mockups"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GELOMBANG TRANSISI ANTAR BAGIAN -->
+    <div class="wave-divider" aria-hidden="true">
+      <svg class="wave-track" data-wave-dir="1" viewBox="0 0 1200 42" preserveAspectRatio="none">
+        <path d="M0,21 C100,5 200,37 300,21 C400,5 500,37 600,21 C700,5 800,37 900,21 C1000,5 1100,37 1200,21" />
+        <path class="wave-sub" d="M0,26 C120,10 220,38 340,22 C460,6 560,36 680,20 C800,4 920,38 1040,22 C1120,11 1160,18 1200,24" />
+      </svg>
+    </div>
+
+    <!-- TENTANG -->
+    <section class="section" id="tentang">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="mono-label mono-label--accent">01 · TENTANG</span>
+          <h2 class="section-title">Mengenal lebih dekat.</h2>
+        </div>
+
+        <div class="about-grid reveal">
+          <div class="about-avatar">
+            <img id="about-photo" src="" alt="Foto profil Syafiq Aminudin" width="450" height="850" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="about-body">
+            <p class="about-lead" id="about-lead"></p>
+            <p class="about-text" id="about-text"></p>
+
+            <div class="about-facts" id="about-facts"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GELOMBANG TRANSISI PROYEK -->
+    <div class="wave-divider" aria-hidden="true">
+      <svg class="wave-track" data-wave-dir="-1" viewBox="0 0 1200 42" preserveAspectRatio="none">
+        <path d="M0,21 C100,37 200,5 300,21 C400,37 500,5 600,21 C700,37 800,5 900,21 C1000,37 1100,5 1200,21" />
+        <path class="wave-sub" d="M0,16 C120,32 220,4 340,20 C460,36 560,6 680,22 C800,38 920,4 1040,20 C1120,31 1160,24 1200,18" />
+      </svg>
+    </div>
+
+    <!-- PROYEK -->
+    <section class="section" id="proyek">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="mono-label mono-label--accent">02 · PROYEK PILIHAN</span>
+          <h2 class="section-title">Karya yang pernah dibangun.</h2>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- SKILL -->
+    <section class="section" id="skill">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="mono-label mono-label--accent">03 · KEAHLIAN</span>
+          <h2 class="section-title">Alat dan teknologi.</h2>
+        </div>
+
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- GELOMBANG TRANSISI PENGALAMAN -->
+    <div class="wave-divider" aria-hidden="true">
+      <svg class="wave-track" data-wave-dir="1" viewBox="0 0 1200 42" preserveAspectRatio="none">
+        <path d="M0,21 C100,5 200,37 300,21 C400,5 500,37 600,21 C700,5 800,37 900,21 C1000,5 1100,37 1200,21" />
+        <path class="wave-sub" d="M0,26 C120,10 220,38 340,22 C460,6 560,36 680,20 C800,4 920,38 1040,22 C1120,11 1160,18 1200,24" />
+      </svg>
+    </div>
+
+    <!-- PENGALAMAN & PENDIDIKAN -->
+    <section class="section" id="pengalaman">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="mono-label mono-label--accent">04 · PENGALAMAN &amp; PENDIDIKAN</span>
+          <h2 class="section-title">Perjalanan sejauh ini.</h2>
+        </div>
+
+        <div class="timeline" id="timeline-list"></div>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section class="section" id="kontak">
+      <div class="container">
+        <div class="contact-box reveal">
+          <span class="mono-label mono-label--accent">05 · KONTAK</span>
+          <h2 class="contact-headline">Ayo <span>ngobrol.</span></h2>
+          <p class="contact-desc" id="contact-desc"></p>
+
+          <div class="contact-actions">
+            <a id="contact-email-btn" href="mailto:syafiqaminudin74@gmail.com" class="btn btn-primary">
+              <span class="btn-dot" aria-hidden="true"></span>
+              <span>Kirim Email</span>
+              <span class="btn-arrow btn-arrow--diag" aria-hidden="true">↗</span>
+            </a>
+            <a id="contact-wa-btn" href="https://wa.me/6285126053384" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <span>Chat via WhatsApp</span>
+              <span class="btn-arrow btn-arrow--diag" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="social-links" id="social-links"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- GELOMBANG PEMBATAS FOOTER -->
+  <div class="wave-divider" aria-hidden="true">
+    <svg class="wave-track" data-wave-dir="-1" viewBox="0 0 1200 42" preserveAspectRatio="none">
+      <path d="M0,21 C100,37 200,5 300,21 C400,37 500,5 600,21 C700,37 800,5 900,21 C1000,37 1100,5 1200,21" />
+      <path class="wave-sub" d="M0,16 C120,32 220,4 340,20 C460,36 560,6 680,22 C800,38 920,4 1040,20 C1120,31 1160,24 1200,18" />
+    </svg>
+  </div>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="mono-label" id="footer-left"></span>
+        <span class="mono-label" id="footer-right"></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       KONFIGURASI KONTEN & LOGIKA INTERAKSI
+       ====================================================================== -->
+  <script>
+    /**
+     * Helper pembuat placeholder SVG Data URI agar tampilan tetap tajam tanpa
+     * bergantung pada file eksternal. Anda dapat mengganti nilai properti
+     * `image` / `photo` pada PORTFOLIO_CONFIG dengan path gambar asli,
+     * misalnya: "assets/foto-saya.jpg" atau "assets/proyek-1.png".
+     */
+    var PLACEHOLDER_LIGHT = {}; // peta: URI versi gelap -> URI versi terang
+
+    function buildPlaceholder(title, subtitle, accentColor, isPortrait, pal) {
+      var w = isPortrait ? 450 : 800;
+      var h = isPortrait ? 850 : 500;
+      var svg =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' +
+        '<rect width="100%" height="100%" fill="' + pal.bg + '"/>' +
+        '<rect x="24" y="24" width="' + (w - 48) + '" height="' + (h - 48) + '" rx="18" fill="' + pal.panel + '" stroke="' + accentColor + '" stroke-opacity="0.55" stroke-width="2"/>' +
+        '<circle cx="58" cy="58" r="7" fill="' + accentColor + '"/>' +
+        '<circle cx="82" cy="58" r="7" fill="' + pal.dot + '"/>' +
+        '<circle cx="106" cy="58" r="7" fill="' + pal.dot + '"/>' +
+        '<rect x="48" y="102" width="' + (w - 96) + '" height="' + (isPortrait ? 220 : 160) + '" rx="12" fill="' + accentColor + '" fill-opacity="' + pal.block + '"/>' +
+        '<rect x="48" y="' + (isPortrait ? 350 : 290) + '" width="' + (w * 0.56) + '" height="18" rx="6" fill="' + pal.bar1 + '" fill-opacity="0.88"/>' +
+        '<rect x="48" y="' + (isPortrait ? 382 : 322) + '" width="' + (w * 0.38) + '" height="12" rx="5" fill="' + pal.bar2 + '" fill-opacity="0.5"/>' +
+        '<text x="48" y="' + (h - 68) + '" fill="' + pal.title + '" font-family="Georgia, serif" font-size="28" font-weight="700">' + title + '</text>' +
+        '<text x="48" y="' + (h - 40) + '" fill="' + pal.sub + '" font-family="monospace" font-size="14" letter-spacing="2">' + subtitle + '</text>' +
+        '</svg>';
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    /**
+     * Membuat placeholder versi GELAP (dikembalikan) dan versi TERANG (disimpan di
+     * PLACEHOLDER_LIGHT). Saat render, kedua versi dipasang dan CSS menampilkan
+     * yang sesuai dengan mode tema. Jika Anda mengganti `image` dengan path gambar
+     * asli (mis. "assets/mockup-1.png"), gambar itu dipakai apa adanya di kedua mode.
+     */
+    function createPlaceholderSVG(title, subtitle, accentColor, isPortrait) {
+      var dark = buildPlaceholder(title, subtitle, accentColor, isPortrait, {
+        bg: "#171A1F", panel: "#1F242C", dot: "#4B525E", block: "0.14",
+        bar1: "#EDEBE6", bar2: "#9CA3AF", title: "#EDEBE6", sub: accentColor,
+      });
+      PLACEHOLDER_LIGHT[dark] = buildPlaceholder(title, subtitle, accentColor, isPortrait, {
+        bg: "#F6F2EA", panel: "#FFFFFF", dot: "#D5CEC0", block: "0.2",
+        bar1: "#1A1814", bar2: "#7A756A", title: "#1A1814", sub: "#1273B8",
+      });
+      return dark;
+    }
+
+    /** Pembuat tag <img>: dua versi (terang/gelap) untuk placeholder, satu untuk gambar asli. */
+    function imgTag(src, alt, w, h, extraAttrs) {
+      var tail =
+        ' alt="' + escapeHTML(alt) + '" width="' + w + '" height="' + h + '" decoding="async" ' +
+        (extraAttrs || "") + " />";
+      var light = PLACEHOLDER_LIGHT[src];
+      if (light) {
+        return '<img class="img-light" src="' + light + '"' + tail +
+               '<img class="img-dark" src="' + src + '"' + tail;
+      }
+      return '<img src="' + src + '"' + tail;
+    }
+
+    /**
+     * ========================================================================
+     * KONFIGURASI UTAMA PORTOFOLIO
+     * Ubah seluruh identitas, teks, proyek, skill, pengalaman, dan tautan di sini.
+     * ========================================================================
+     */
+    const PORTFOLIO_CONFIG = {
+      identity: {
+        initials: "SA",
+        name: "Syafiq Aminudin",
+        role: "Web Developer / UI Designer / Mahasiswa Informatika",
+        city: "Garut",
+        email: "syafiqaminudin74@gmail.com",
+        // Nomor WhatsApp format kode negara tanpa '+' (contoh: 62812...)
+        whatsapp: "6285126053384",
+        whatsappMessage: "Halo, saya tertarik dengan portofolio kamu",
+      },
+
+      hero: {
+        eyebrow: "PORTOFOLIO · WEB DEVELOPER & UI DESIGNER · GARUT - CISURUPAN",
+        headlinePrefix: "Saya bikin web. Rapi dan ",
+        headlineHighlight: "berfungsi.",
+        description:
+          "Orang yang gabut bikin website asal Cisurupan yang berfokus merancang antarmuka bersih, cepat, dan mudah digunakan—dari konsep UI hingga kode produksi.",
+        primaryCta: "Lihat Proyek ↓",
+        secondaryCta: "Hubungi Saya",
+        metadata: "2+ TAHUN PENGALAMAN · 12 PROYEK · TERSEDIA FREELANCE",
+        mockups: [
+          {
+            code: "A",
+            label: "December - Neck Deep",
+            alt: "Pratinjau antarmuka aplikasi web catatan kuliah",
+            // Ganti dengan path gambar asli di folder asset/, mis. "asset/mockup-1.png"
+            image: "asset/mockup-3.jpg",
+          },
+          {
+            code: "B",
+            label: "About You - The 1975",
+            alt: "Pratinjau dashboard analitik UMKM lokal",
+            // Ganti dengan path gambar asli di folder asset/, mis. "asset/mockup-2.png"
+            image: "asset/mockup-1.jpg",
+          },
+        ],
+      },
+
+      about: {
+        // Ganti dengan path foto profil asli di folder asset/, mis. "asset/foto-saya.jpg"
+        photo: "asset/foto-profil.png",
+        photoAlt: "Foto potret Syafiq Aminudin",
+        lead: "Menggabungkan kepekaan tipografi editorial dengan arsitektur web yang ringan dan terukur.",
+        text: "Saya Syafiq Aminudin, seorang Web Developer dan UI Designer yang saat ini menempuh studi Teknik Informatika. Saya percaya website yang baik tidak perlu ramai—cukup struktur yang jelas, hierarki visual yang nyaman dibaca, serta performa yang responsif di perangkat apa pun.",
+        facts: [
+          { label: "DOMISILI", value: "Garut, Jawa Barat" },
+          { label: "FOKUS", value: "Frontend & UI Design" },
+          { label: "STATUS", value: "Teknik Informatika" },
+        ],
+      },
+
+      projects: [
+        {
+          title: "CatatanKu — Workspace Sekolah",
+          description:
+            "Aplikasi web pengelola jadwal sekolah, tugas mingguan, dan ringkasan materi dengan mode fokus bebas distraksi.",
+          tags: ["HTML", "CSS", "JavaScript", "LocalStorage"],
+          // Ganti dengan screenshot proyek asli di folder asset/, mis. "asset/proyek-1.png"
+          image: "asset/proyek-1.jpg",
+          imageAlt: "Screenshot aplikasi web CatatanKu",
+          demoUrl: "https://example.com/catatanku",
+          sourceUrl: "https://github.com/username/catatanku",
+        },
+        {
+          title: "Bubur Ayam CSP — Desain Graphics",
+          description:
+            "Cuman desain poster dan Sticker doang lewat Canva.",
+          tags: ["UI Design", "Vanilla JS", "Responsive"],
+          image: "asset/proyek-2.jpg",
+          imageAlt: "Screenshot website KopiGarut",
+          demoUrl: "https://example.com/kopigarut",
+          sourceUrl: "https://github.com/username/kopigarut",
+        },
+        {
+          title: "DompetKu — Dashboard UMKM",
+          description:
+            "Antarmuka pencatatan transaksi harian dan laporan arus kas sederhana yang dirancang untuk pelaku usaha kecil.",
+          tags: ["TypeScript", "REST API", "Figma"],
+          image: "asset/proyek-3.jpg",
+          imageAlt: "Screenshot dashboard KasirSaku",
+          demoUrl: "https://example.com/kasirsaku",
+          sourceUrl: "https://github.com/username/kasirsaku",
+        },
+      ],
+
+      skills: [
+        {
+          category: "Frontend",
+          items: ["HTML5 Semantik", "CSS3 & Grid/Flexbox", "JavaScript (ES6+)", "Tailwind CSS", "Aksesibilitas (a11y)"],
+        },
+        {
+          category: "Backend",
+          items: ["Node.js", "Express", "PHP", "MySQL", "REST API"],
+        },
+        {
+          category: "Tools",
+          items: ["Figma", "Git & GitHub", "VS Code", "Vite", "Chrome DevTools"],
+        },
+      ],
+
+      timeline: [
+        {
+          period: "2026",
+          role: "Web Developer & UI Designer",
+          organization: "Mandiri",
+          description:
+            "Membantu UMKM, komunitas, dan personal brand merancang landing page, katalog digital, dan antarmuka aplikasi web yang cepat.",
+        },
+        {
+          period: "2026",
+          role: "Teknik Informatika",
+          organization: "Otodidak",
+          description:
+            "Mendalami rekayasa perangkat lunak, struktur data, interaksi manusia-komputer (HCI), serta aktif dalam proyek pengembangan web kampus.",
+        },
+        {
+          period: "2026",
+          role: "UI Design Seadanya",
+          organization: "Studio Anth",
+          description:
+            "Menyusun wireframe, sistem komponen di Figma, dan melakukan uji ketergunaan (usability testing) untuk proyek klien.",
+        },
+      ],
+
+      contact: {
+        description:
+          "Terbuka untuk kolaborasi proyek web, desain antarmuka, maupun diskusi seputar teknologi dan produk digital.",
+        socials: [
+          { label: "GitHub", url: "https://github.com/linnmoon13" },
+          { label: "WhatsApp", url: "https://wa.me/6285126053384" },
+          { label: "Instagram", url: "https://instagram.com/ayfqie" },
+        ],
+      },
+    };
+
+    /* ========================================================================
+       RENDER KONTEN DARI PORTFOLIO_CONFIG
+       ======================================================================== */
+    function renderPortfolio(cfg) {
+      // Identitas Navbar & Judul Halaman
+      document.title = cfg.identity.name + " — Portofolio";
+      document.getElementById("brand-initials").textContent = cfg.identity.initials;
+      document.getElementById("brand-name").textContent = cfg.identity.name;
+
+      // Hero
+      document.getElementById("hero-eyebrow").textContent = cfg.hero.eyebrow;
+
+      const heroTitleEl = document.getElementById("hero-title");
+      heroTitleEl.innerHTML =
+        escapeHTML(cfg.hero.headlinePrefix) +
+        '<span class="underline-word">' +
+        escapeHTML(cfg.hero.headlineHighlight) +
+        '<svg class="underline-svg" viewBox="0 0 260 28" preserveAspectRatio="none" aria-hidden="true">' +
+        '<path class="underline-path" d="M4,18 C65,7 175,6 254,14" />' +
+        '<path class="underline-path underline-path--secondary" d="M26,24 C95,16 185,15 244,20" />' +
+        "</svg>" +
+        "</span>";
+
+      document.getElementById("hero-desc").textContent = cfg.hero.description;
+      document.getElementById("hero-primary-cta").textContent = cfg.hero.primaryCta.replace(/\s*↓$/, "");
+      document.getElementById("hero-secondary-cta").textContent = cfg.hero.secondaryCta;
+      document.getElementById("hero-meta").textContent = cfg.hero.metadata;
+
+      // Hero Mockups (atribut width/height + decoding async untuk cegah layout shift)
+      const mockupsEl = document.getElementById("hero-mockups");
+      mockupsEl.innerHTML = cfg.hero.mockups
+        .map(function (m, idx) {
+          var cls = idx === 0 ? "mockup-card mockup-card--a" : "mockup-card mockup-card--b";
+          return (
+            '<figure class="' + cls + '">' +
+            '<div class="mockup-frame">' +
+            imgTag(m.image, m.alt, 450, 850) +
+            "</div>" +
+            '<figcaption class="mockup-caption"><span>' +
+            escapeHTML(m.code) +
+            "</span>" +
+            escapeHTML(m.label) +
+            "</figcaption>" +
+            "</figure>"
+          );
+        })
+        .join("");
+
+      // Tentang
+      document.querySelector(".about-avatar").innerHTML = imgTag(
+        cfg.about.photo, cfg.about.photoAlt, 450, 850, 'loading="lazy"'
+      );
+      document.getElementById("about-lead").textContent = cfg.about.lead;
+      document.getElementById("about-text").textContent = cfg.about.text;
+      document.getElementById("about-facts").innerHTML = cfg.about.facts
+        .map(function (fact) {
+          return (
+            '<div class="fact-item">' +
+            '<span class="mono-label">' + escapeHTML(fact.label) + "</span>" +
+            '<span class="fact-value">' + escapeHTML(fact.value) + "</span>" +
+            "</div>"
+          );
+        })
+        .join("");
+
+      // Proyek (dengan indeks stagger & dimensi eksplisit anti-CLS)
+      document.getElementById("projects-grid").innerHTML = cfg.projects
+        .map(function (proj, idx) {
+          var tagsHtml = proj.tags
+            .map(function (t) {
+              return '<span class="tag">' + escapeHTML(t) + "</span>";
+            })
+            .join("");
+          return (
+            '<article class="card reveal" style="--stagger-i: ' + idx + '">' +
+            '<div class="card-thumb">' +
+            imgTag(proj.image, proj.imageAlt, 800, 500, 'loading="lazy"') +
+            "</div>" +
+            '<div class="card-body">' +
+            '<h3 class="card-title">' + escapeHTML(proj.title) + "</h3>" +
+            '<p class="card-desc">' + escapeHTML(proj.description) + "</p>" +
+            '<div class="tag-list">' + tagsHtml + "</div>" +
+            '<div class="card-links">' +
+            '<a class="card-btn" href="' + escapeHTML(proj.demoUrl) + '" target="_blank" rel="noopener noreferrer">Demo <span class="btn-arrow btn-arrow--diag" aria-hidden="true">↗</span></a>' +
+            '<a class="card-btn" href="' + escapeHTML(proj.sourceUrl) + '" target="_blank" rel="noopener noreferrer">Source <span class="btn-arrow btn-arrow--diag" aria-hidden="true">↗</span></a>' +
+            "</div>" +
+            "</div>" +
+            "</article>"
+          );
+        })
+        .join("");
+
+      // Skill (chip muncul bergantian/stagger saat grup terlihat)
+      document.getElementById("skills-grid").innerHTML = cfg.skills
+        .map(function (group) {
+          var chipsHtml = group.items
+            .map(function (item, idx) {
+              return '<span class="chip stagger-chip" style="--stagger-i: ' + idx + '">' + escapeHTML(item) + "</span>";
+            })
+            .join("");
+          return (
+            '<div class="skill-group reveal">' +
+            '<h3 class="mono-label mono-label--accent">' + escapeHTML(group.category) + "</h3>" +
+            '<div class="skill-chips">' + chipsHtml + "</div>" +
+            "</div>"
+          );
+        })
+        .join("");
+
+      // Pengalaman & Pendidikan (dengan stagger gelombang)
+      document.getElementById("timeline-list").innerHTML = cfg.timeline
+        .map(function (item, idx) {
+          return (
+            '<article class="timeline-item reveal" style="--stagger-i: ' + idx + '">' +
+            '<span class="mono-label mono-label--accent">' + escapeHTML(item.period) + "</span>" +
+            '<h3 class="timeline-role">' + escapeHTML(item.role) + "</h3>" +
+            '<p class="timeline-org">' + escapeHTML(item.organization) + "</p>" +
+            '<p class="timeline-desc">' + escapeHTML(item.description) + "</p>" +
+            "</article>"
+          );
+        })
+        .join("");
+
+      // Kontak & WhatsApp
+      document.getElementById("contact-desc").textContent = cfg.contact.description;
+      document.getElementById("contact-email-btn").href = "mailto:" + cfg.identity.email;
+      var waBtn = document.getElementById("contact-wa-btn");
+      if (cfg.identity.whatsapp) {
+        waBtn.href =
+          "https://wa.me/" +
+          encodeURIComponent(cfg.identity.whatsapp) +
+          "?text=" +
+          encodeURIComponent(cfg.identity.whatsappMessage || "");
+      } else {
+        waBtn.style.display = "none";
+      }
+      document.getElementById("social-links").innerHTML = cfg.contact.socials
+        .map(function (s) {
+          return (
+            '<a class="social-link" href="' +
+            escapeHTML(s.url) +
+            '" target="_blank" rel="noopener noreferrer">' +
+            escapeHTML(s.label) +
+            " ↗</a>"
+          );
+        })
+        .join("");
+
+      // Footer
+      var year = new Date().getFullYear();
+      document.getElementById("footer-left").textContent =
+        "© " + year + " " + cfg.identity.name.toUpperCase();
+      document.getElementById("footer-right").textContent =
+        "DIBUAT DI " + cfg.identity.city.toUpperCase() + " · EDITORIAL MINIMALIS";
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /* ========================================================================
+       LOGIKA TEMA GELAP / TERANG (CIRCULAR RIPPLE + TRANSISI HALUS)
+       ======================================================================== */
+    function initThemeToggle() {
+      var toggleBtn = document.getElementById("theme-toggle");
+      var root = document.documentElement;
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        toggleBtn.setAttribute(
+          "aria-label",
+          theme === "dark" ? "Beralih ke mode terang" : "Beralih ke mode gelap"
+        );
+      }
+
+      toggleBtn.addEventListener("click", function () {
+        var current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        var next = current === "dark" ? "light" : "dark";
+        var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // Animasi pantulan halus pada tombol
+        toggleBtn.classList.remove("is-toggling");
+        void toggleBtn.offsetWidth;
+        toggleBtn.classList.add("is-toggling");
+
+        try {
+          localStorage.setItem("portfolio-theme", next);
+        } catch (e) {
+          /* Abaikan jika localStorage diblokir */
+        }
+
+        // Gunakan View Transitions API: ke kanan saat mode gelap, ke kiri saat mode terang
+        if (typeof document.startViewTransition === "function" && !reducedMotion) {
+          var startClip = next === "dark" ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)";
+          var transition = document.startViewTransition(function () {
+            applyTheme(next);
+          });
+
+          transition.ready.then(function () {
+            document.documentElement.animate(
+              {
+                clipPath: [
+                  startClip,
+                  "inset(0 0 0 0)",
+                ],
+              },
+              {
+                duration: 900,
+                easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                pseudoElement: "::view-transition-new(root)",
+              }
+            );
+          });
+        } else {
+          root.classList.add("theme-switching");
+          applyTheme(next);
+          window.setTimeout(function () {
+            root.classList.remove("theme-switching");
+          }, 700);
+        }
+      });
+
+      // Ikuti perubahan tema sistem jika pengguna belum memilih manual
+      var mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+      mediaQuery.addEventListener("change", function (event) {
+        try {
+          if (!localStorage.getItem("portfolio-theme")) {
+            applyTheme(event.matches ? "dark" : "light");
+          }
+        } catch (e) {
+          applyTheme(event.matches ? "dark" : "light");
+        }
+      });
+
+    }
+
+    /* ========================================================================
+       MENU HAMBURGER MOBILE (DENGAN KUNCI SCROLL BODY)
+       ======================================================================== */
+    function initMobileMenu() {
+      var btn = document.getElementById("hamburger-btn");
+      var drawer = document.getElementById("mobile-drawer");
+
+      function setOpen(open) {
+        btn.setAttribute("aria-expanded", String(open));
+        btn.setAttribute("aria-label", open ? "Tutup menu navigasi" : "Buka menu navigasi");
+        drawer.setAttribute("aria-hidden", String(!open));
+        drawer.classList.toggle("is-open", open);
+        document.body.style.overflow = open ? "hidden" : "";
+      }
+
+      btn.addEventListener("click", function () {
+        var isOpen = btn.getAttribute("aria-expanded") === "true";
+        setOpen(!isOpen);
+      });
+
+      drawer.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          setOpen(false);
+        });
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
+          setOpen(false);
+          btn.focus();
+        }
+      });
+
+      window.addEventListener(
+        "resize",
+        function () {
+          if (window.innerWidth > 768 && btn.getAttribute("aria-expanded") === "true") {
+            setOpen(false);
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    /* ========================================================================
+       ANIMASI SCROLL (INTERSECTION OBSERVER) & LEPAS WILL-CHANGE
+       ======================================================================== */
+    function initScrollReveal() {
+      var elements = document.querySelectorAll(".reveal");
+      var heroStaggers = document.querySelectorAll(".hero-stagger");
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      heroStaggers.forEach(function (el) {
+        el.addEventListener(
+          "animationend",
+          function () {
+            el.style.willChange = "auto";
+          },
+          { once: true }
+        );
+      });
+
+      if (reducedMotion || !("IntersectionObserver" in window)) {
+        elements.forEach(function (el) {
+          el.classList.add("is-visible", "is-settled");
+          el.style.willChange = "auto";
+        });
+        return;
+      }
+
+      var observer = new IntersectionObserver(
+        function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var target = entry.target;
+              target.classList.add("is-visible");
+              target.addEventListener("transitionend", function onEnd(e) {
+                if (e.target !== target || e.propertyName !== "transform") return;
+                target.style.willChange = "auto";
+                target.classList.add("is-settled");
+                target.removeEventListener("transitionend", onEnd);
+              });
+              obs.unobserve(target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
+      );
+
+      elements.forEach(function (el) {
+        observer.observe(el);
+      });
+    }
+
+    /* ========================================================================
+       PROGRESS BAR, NAVBAR BLUR, GELOMBANG SCROLL, PARALLAX & SCROLL-SPY
+       ======================================================================== */
+    function initScrollEffects() {
+      var progressBar = document.getElementById("scroll-progress");
+      var navbar = document.getElementById("navbar");
+      var mockups = document.getElementById("hero-mockups");
+      var mockupA = mockups ? mockups.querySelector(".mockup-card--a") : null;
+      var mockupB = mockups ? mockups.querySelector(".mockup-card--b") : null;
+      var waveTracks = document.querySelectorAll(".wave-track");
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var canHoverFine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+      // Nilai target (dari scroll) dan nilai tampil (dihaluskan dengan lerp)
+      var target = { y: 0, progress: 0 };
+      var current = { y: 0, progress: 0 };
+      var raf = 0;
+
+      function readScroll() {
+        var scrollY = window.scrollY || window.pageYOffset;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        target.y = scrollY;
+        target.progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+
+        // Progress bar & navbar mengikuti scroll langsung (akurat, tanpa jeda)
+        progressBar.style.transform = "scaleX(" + target.progress.toFixed(4) + ")";
+        navbar.classList.toggle("is-scrolled", scrollY > 18);
+      }
+
+      function render() {
+        // Lerp: bergerak 7,5% menuju target tiap frame => gerak halus seperti inersia
+        current.y += (target.y - current.y) * 0.075;
+        current.progress += (target.progress - current.progress) * 0.075;
+
+        if (!reducedMotion) {
+          // Gelombang: pergeseran linear tanpa modulo, jadi tidak ada lompatan
+          waveTracks.forEach(function (wave) {
+            var dir = Number(wave.getAttribute("data-wave-dir") || 1);
+            var pct = -25 + dir * current.progress * 22;
+            wave.style.transform = "translate3d(" + pct.toFixed(3) + "%, 0, 0)";
+          });
+
+          if (mockups && canHoverFine) {
+            // Properti "translate" terpisah dari "transform" sehingga tidak bentrok animasi masuk
+            var offset = Math.min(28, current.y * 0.06);
+            mockups.style.translate = "0 " + offset.toFixed(2) + "px";
+            if (mockupA && mockupB) {
+              var waveY = Math.sin(current.y * 0.008) * 8;
+              mockupA.style.transform = "rotate(-1.5deg) translate3d(0, " + waveY.toFixed(2) + "px, 0)";
+              mockupB.style.transform = "rotate(1.8deg) translate3d(0, " + (-waveY).toFixed(2) + "px, 0)";
+            }
+          }
+        }
+
+        var settled =
+          Math.abs(target.y - current.y) < 0.4 &&
+          Math.abs(target.progress - current.progress) < 0.0004;
+        raf = settled ? 0 : requestAnimationFrame(render);
+      }
+
+      function onScroll() {
+        readScroll();
+        if (!raf) raf = requestAnimationFrame(render);
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+
+      // Posisi awal langsung tanpa animasi (mis. halaman dibuka di tengah/refresh)
+      readScroll();
+      current.y = target.y;
+      current.progress = target.progress;
+      render();
+
+      // Scroll-spy: sorot menu aktif sesuai section yang sedang dilihat
+      var navLinks = document.querySelectorAll(".nav-links a, .mobile-drawer a");
+      var sections = document.querySelectorAll("main section[id]");
+
+      if ("IntersectionObserver" in window && sections.length) {
+        var spyObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                var id = entry.target.getAttribute("id");
+                navLinks.forEach(function (link) {
+                  var active = link.getAttribute("href") === "#" + id;
+                  link.classList.toggle("is-active", active);
+                  if (active) {
+                    link.setAttribute("aria-current", "true");
+                  } else {
+                    link.removeAttribute("aria-current");
+                  }
+                });
+              }
+            });
+          },
+          { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+        );
+
+        sections.forEach(function (sec) {
+          spyObserver.observe(sec);
+        });
+      }
+    }
+
+    /* ========================================================================
+       GULIR MENU BERGELOMBANG (SMOOTH SCROLL KE SECTION)
+       Kecepatan mengikuti kurva sinus: pelan di awal, mengalir di tengah, lalu
+       melambat lembut di akhir. Durasi menyesuaikan jarak. Berhenti otomatis jika
+       pengguna menggulir sendiri.
+       ======================================================================== */
+    function initSmoothAnchors() {
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var navbar = document.getElementById("navbar");
+      var rafId = 0;
+
+      // Kecepatan bergelombang: easeInOutSine
+      function ease(t) {
+        return 0.5 - 0.5 * Math.cos(Math.PI * t);
+      }
+
+      function stop() {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      }
+
+      function scrollToY(targetY) {
+        stop();
+        var startY = window.scrollY || window.pageYOffset;
+        var maxY = document.documentElement.scrollHeight - window.innerHeight;
+        targetY = Math.max(0, Math.min(maxY, targetY));
+        var distance = targetY - startY;
+
+        if (reducedMotion || Math.abs(distance) < 2) {
+          window.scrollTo(0, targetY);
+          return;
+        }
+
+        // Durasi 0,9 - 1,8 detik menyesuaikan jarak
+        var duration = Math.min(1800, Math.max(900, 700 + Math.abs(distance) * 0.42));
+        var startTime = null;
+
+        function step(now) {
+          if (startTime === null) startTime = now;
+          var t = Math.min(1, (now - startTime) / duration);
+          var eased = ease(t);
+
+          window.scrollTo(0, startY + distance * eased);
+
+          rafId = t < 1 ? requestAnimationFrame(step) : 0;
+        }
+        rafId = requestAnimationFrame(step);
+      }
+
+      document.addEventListener("click", function (event) {
+        if (event.defaultPrevented || event.button !== 0) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        var link = event.target.closest('a[href^="#"]');
+        if (!link) return;
+
+        var hash = link.getAttribute("href");
+        var target = hash === "#" || hash === "#top" ? null : document.querySelector(hash);
+        if (hash !== "#" && hash !== "#top" && !target) return;
+
+        event.preventDefault();
+
+        var y = 0;
+        if (target) {
+          y = target.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) - navbar.offsetHeight;
+        }
+
+        // Tunggu satu frame agar menu HP selesai menutup & kunci scroll body terlepas
+        requestAnimationFrame(function () {
+          scrollToY(y);
+        });
+
+        if (history.pushState && hash !== window.location.hash) {
+          history.pushState(null, "", hash === "#top" ? window.location.pathname + window.location.search : hash);
+        }
+      });
+
+      // Pengguna menggulir sendiri => hentikan animasi agar tidak berebut kendali
+      ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (name) {
+        window.addEventListener(name, stop, { passive: true });
+      });
+    }
+
+    // Inisialisasi
+    renderPortfolio(PORTFOLIO_CONFIG);
+    initThemeToggle();
+    initMobileMenu();
+    initScrollReveal();
+    initScrollEffects();
+    initSmoothAnchors();
+  </script>
 </body>
 </html>
